@@ -10,6 +10,7 @@ import {
   GithubIcon,
   LinkedinIcon,
   MailIcon,
+  PhoneIcon,
 } from "@/components/Icons";
 
 export default function Contact() {
@@ -99,6 +100,23 @@ export default function Contact() {
                 </button>
               </div>
 
+              {/* Phone quick link */}
+              <a
+                href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
+                className="editorial-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3"
+                style={{ color: "var(--text)" }}
+              >
+                <div>
+                  <p className="font-mono-meta text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--text-muted)" }}>
+                    Phone
+                  </p>
+                  <p className="font-mono-meta text-xs sm:text-[13px] font-medium mt-0.5">
+                    {SITE.phone}
+                  </p>
+                </div>
+                <PhoneIcon size={15} className="shrink-0 opacity-70" />
+              </a>
+
               {/* Social Links */}
               <div className="grid grid-cols-2 gap-2.5">
                 <a
@@ -110,6 +128,9 @@ export default function Contact() {
                 >
                   <span className="inline-flex items-center gap-2">
                     <LinkedinIcon size={15} /> LinkedIn
+                    <span className="font-mono-meta text-[10px]" style={{ color: "var(--accent)" }}>
+                      {SITE.linkedinStats.followers}
+                    </span>
                   </span>
                   <ArrowUpRight size={14} />
                 </a>

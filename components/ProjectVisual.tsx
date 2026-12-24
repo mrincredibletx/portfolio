@@ -5,7 +5,6 @@ import { ProjectCaseStudy } from "@/data/portfolio";
 
 /**
  * Editorial architectural visuals for project cards and case-study headers.
- * Designed to avoid fake stock/template screenshots while keeping each card ultra-crisp.
  */
 export default function ProjectVisual({
   theme,
@@ -18,54 +17,63 @@ export default function ProjectVisual({
     return (
       <div
         className={`relative w-full h-full overflow-hidden flex flex-col justify-between p-6 sm:p-8 select-none ${
-          compact ? "min-h-[240px]" : "min-h-[300px] md:min-h-[360px]"
+          compact ? "min-h-[240px]" : "min-h-[300px] md:min-h-[370px]"
         }`}
         style={{
           background:
-            "radial-gradient(ellipse 90% 80% at 80% 10%, rgba(163, 230, 53, 0.22), transparent 55%), linear-gradient(155deg, #101512 0%, #0B0D10 60%, #141A15 100%)",
+            "radial-gradient(ellipse 85% 75% at 75% 22%, rgba(163, 230, 53, 0.22), transparent 56%), radial-gradient(ellipse 65% 65% at 22% 85%, rgba(56, 189, 248, 0.12), transparent 58%), linear-gradient(155deg, #0E1412 0%, #0B0D10 62%, #111815 100%)",
         }}
       >
-        {/* Subtle contour/grid overlay */}
+        {/* Topographic coordinate grid */}
         <div
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(163,230,53,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(163,230,53,0.18) 1px, transparent 1px)",
-            backgroundSize: "38px 38px",
+              "linear-gradient(to right, rgba(163,230,53,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(163,230,53,0.16) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
           }}
         />
-        {/* Stylized telemetry arc */}
+
+        {/* Stylized elevation contours + water-accumulation drainage basin */}
         <svg
-          viewBox="0 0 400 180"
-          className="absolute right-0 bottom-0 w-4/5 max-w-[440px] opacity-35 pointer-events-none"
+          viewBox="0 0 520 260"
+          className="absolute inset-0 w-full h-full opacity-55 pointer-events-none"
           fill="none"
+          preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
         >
-          <path d="M0 150 Q90 95, 165 112 T310 55 T400 32" stroke="#A3E635" strokeWidth="2" />
-          <path d="M0 165 Q100 120, 185 130 T340 85 T400 68" stroke="#A3E635" strokeWidth="1" strokeDasharray="4 5" opacity="0.6" />
-          <circle cx="165" cy="112" r="4" fill="#A3E635" />
-          <circle cx="310" cy="55" r="5" fill="#A3E635" />
-          <circle cx="310" cy="55" r="12" stroke="#A3E635" opacity="0.4" />
+          <path d="M-20 190 C70 120, 140 210, 235 150 C315 100, 390 140, 540 65" stroke="#A3E635" strokeWidth="1.2" opacity="0.45" />
+          <path d="M-20 215 C90 155, 165 230, 265 170 C350 120, 415 160, 540 95" stroke="#A3E635" strokeWidth="1" opacity="0.3" />
+          <path d="M-20 160 C65 95, 130 185, 210 125 C295 65, 385 110, 540 35" stroke="#A3E635" strokeWidth="1" strokeDasharray="4 6" opacity="0.35" />
+          {/* Basin contour rings */}
+          <ellipse cx="355" cy="145" rx="92" ry="48" stroke="#38BDF8" strokeWidth="1" opacity="0.32" />
+          <ellipse cx="355" cy="145" rx="58" ry="30" stroke="#38BDF8" strokeWidth="1.2" opacity="0.48" fill="rgba(56,189,248,0.08)" />
+          <ellipse cx="355" cy="145" rx="26" ry="13" stroke="#38BDF8" strokeWidth="1.5" opacity="0.7" fill="rgba(56,189,248,0.16)" />
+          {/* Drainage flow path */}
+          <path d="M180 95 Q260 120 355 145 T485 205" stroke="#A3E635" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="180" cy="95" r="4" fill="#A3E635" />
+          <circle cx="355" cy="145" r="5" fill="#38BDF8" />
+          <circle cx="485" cy="205" r="4" fill="#A3E635" />
         </svg>
 
         <div className="relative z-10 flex items-center justify-between gap-3">
           <span className="font-mono-meta text-[10px] uppercase tracking-[0.22em] text-[#A3E635]">
-            FARMFLOW // SYSTEM PREVIEW
+            FARMFLOW // GEOSPATIAL DRAINAGE &amp; GRADING
           </span>
           <span className="font-mono-meta text-[10px] px-2 py-0.5 rounded-full border border-[#A3E635]/40 text-[#A3E635] bg-[#A3E635]/10">
             FLAGSHIP
           </span>
         </div>
 
-        <div className="relative z-10 mt-8 grid grid-cols-3 gap-2.5 max-w-[420px]">
+        <div className="relative z-10 mt-8 grid grid-cols-3 gap-2.5 max-w-[440px]">
           {[
-            { k: "Layer 01", v: "Workflows" },
-            { k: "Layer 02", v: "FastAPI" },
-            { k: "Layer 03", v: "AI Advisory" },
+            { k: "Terrain", v: "Elevation Map" },
+            { k: "Analysis", v: "NumPy + FastAPI" },
+            { k: "Output", v: "Drainage Plan" },
           ].map((node) => (
             <div
               key={node.k}
-              className="rounded-xl p-3 border border-white/10 bg-black/45 backdrop-blur-md"
+              className="rounded-xl p-3 border border-white/10 bg-black/50 backdrop-blur-md"
             >
               <p className="font-mono-meta text-[9px] uppercase tracking-[0.16em] text-white/45">
                 {node.k}
@@ -75,6 +83,52 @@ export default function ProjectVisual({
               </p>
             </div>
           ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (theme === "monitoring") {
+    return (
+      <div
+        className="relative w-full h-full min-h-[240px] overflow-hidden flex flex-col justify-between p-6 select-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 70% at 70% 25%, rgba(163, 230, 53, 0.16), transparent 55%), linear-gradient(155deg, #101319 0%, #0B0D10 100%)",
+        }}
+      >
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(232,234,240,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(232,234,240,0.18) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
+        />
+        <div className="relative z-10 flex items-center justify-between">
+          <span className="font-mono-meta text-[10px] uppercase tracking-[0.2em] text-white/55">
+            CV PIPELINE // LIVE
+          </span>
+          <span className="font-mono-meta text-[10px] text-[#A3E635]">OPENCV · FLASK</span>
+        </div>
+
+        {/* Stylized face-detection bounding frame */}
+        <div className="relative z-10 my-3 flex items-center justify-center">
+          <div className="relative w-28 h-24 rounded-lg border border-[#A3E635]/60 bg-[#A3E635]/[0.06] flex flex-col items-center justify-center">
+            <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#A3E635]" />
+            <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#A3E635]" />
+            <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#A3E635]" />
+            <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#A3E635]" />
+            <span className="w-7 h-7 rounded-full border border-white/40 mb-1" />
+            <span className="font-mono-meta text-[9px] text-[#A3E635] uppercase tracking-wider">
+              ID MATCHED
+            </span>
+          </div>
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between font-mono-meta text-[10px] text-white/40 uppercase tracking-[0.16em]">
+          <span>Frame Encoding</span>
+          <span>SQL Attendance</span>
         </div>
       </div>
     );

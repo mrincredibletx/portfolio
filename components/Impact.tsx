@@ -7,10 +7,11 @@ import {
   ECOSYSTEM,
   IMPACT_GALLERY,
   OTHER_INITIATIVES,
+  SITE,
 } from "@/data/portfolio";
 import { assetPath } from "@/lib/utils";
 import Lightbox from "@/components/Lightbox";
-import { ExpandIcon } from "@/components/Icons";
+import { ArrowUpRight, ExpandIcon, LinkedinIcon } from "@/components/Icons";
 
 function AnimatedNumber({ target, suffix = "" }: { target: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -239,6 +240,59 @@ export default function Impact() {
             </motion.div>
           ))}
         </div>
+
+        {/* LinkedIn Public Reach & Ecosystem Voice */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5 }}
+          className="editorial-surface rounded-2xl p-6 sm:p-8 mb-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+        >
+          <div className="max-w-lg">
+            <p className="font-mono-meta text-[10px] uppercase tracking-[0.2em] mb-2 inline-flex items-center gap-2" style={{ color: "var(--accent)" }}>
+              <LinkedinIcon size={13} />
+              <span>LinkedIn Reach &amp; Community Voice</span>
+            </p>
+            <h4 className="font-display text-xl sm:text-2xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
+              Sharing builds, hackathons &amp; lessons in public.
+            </h4>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-8 sm:gap-10">
+            <div>
+              <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight" style={{ color: "var(--accent)" }}>
+                <AnimatedNumber target={SITE.linkedinStats.impressions} />
+              </p>
+              <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] mt-1" style={{ color: "var(--text-muted)" }}>
+                Impressions
+              </p>
+            </div>
+
+            <div className="pl-8 sm:pl-10" style={{ borderLeft: "1px solid var(--border)" }}>
+              <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
+                {SITE.linkedinStats.followers}
+              </p>
+              <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] mt-1" style={{ color: "var(--text-muted)" }}>
+                Followers
+              </p>
+            </div>
+
+            <a
+              href={SITE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold transition-transform duration-200 hover:-translate-y-0.5"
+              style={{
+                backgroundColor: "var(--accent)",
+                color: "var(--accent-ink)",
+              }}
+            >
+              <span>Follow</span>
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </motion.div>
 
         {/* Partners & Ecosystem Strip (Clearly Distinguished) */}
         <div className="editorial-surface rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">

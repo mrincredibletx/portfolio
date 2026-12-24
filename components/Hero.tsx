@@ -11,9 +11,10 @@ const marqueeItems = [
   "AceHack 5.0 · 5,000+ Registrations",
   "GDG UEM Jaipur",
   "ACM UEMJ Chairperson",
-  "FarmFlow · Flagship Project",
-  "AI/ML & Intelligent Systems",
-  "IEEE Xplore Co-Author",
+  "AI/ML & Computer Vision",
+  "FarmFlow · Geospatial AgriTech",
+  "2× IEEE Research Publications",
+  "165,121 LinkedIn Impressions · 4K+ Followers",
 ];
 
 export default function Hero() {
@@ -215,7 +216,7 @@ export default function Hero() {
                   <div>
                     <p className="font-display text-sm font-semibold tracking-tight">Rakesh Bangra</p>
                     <p className="font-mono-meta text-[10px] uppercase tracking-[0.16em] text-white/70">
-                      B.Tech CSE · UEM Jaipur
+                      B.Tech CSE (AI/ML) · UEM Jaipur
                     </p>
                   </div>
                   <span

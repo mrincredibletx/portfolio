@@ -255,8 +255,8 @@ export default function Projects() {
           </motion.div>
         )}
 
-        {/* Secondary Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Secondary Project Grid (balanced 2×2) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {rest.map((project, idx) => (
             <SecondaryCard key={project.slug} project={project} idx={idx} />
           ))}

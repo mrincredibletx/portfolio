@@ -66,9 +66,9 @@ export default function Skills() {
           )}
         </div>
 
-        {/* Clean Editorial Capabilities Grid */}
+        {/* Clean Editorial Capabilities Grid (3×3 balanced) */}
         <div
-          className="rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+          className="rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
           style={{
             border: "1px solid var(--border)",
             backgroundColor: "var(--surface)",

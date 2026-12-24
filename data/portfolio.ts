@@ -37,7 +37,7 @@ export interface ProjectCaseStudy {
   status: "Flagship" | "Live" | "Archived";
   year: string;
   featured?: boolean;
-  visualTheme: "farmflow" | "jury" | "diabetes" | "portfolio";
+  visualTheme: "farmflow" | "monitoring" | "jury" | "diabetes" | "portfolio";
   overview: string;
   problem: string;
   solution: string;
@@ -97,15 +97,20 @@ export const SITE = {
   positioning: "Technology × Leadership × Execution",
   edition: "Dark Mode · Personal Brand · 2026",
   email: "contact.bangra@gmail.com",
+  phone: "+91 9887103068",
   github: "https://github.com/mrincredibletx",
   linkedin: "https://www.linkedin.com/in/rakesh-bangra-706b41286",
+  linkedinStats: {
+    impressions: 165121,
+    followers: "4K+",
+  },
   resume:
     "https://drive.google.com/file/d/1k0PclNwKItt6miyHDZ3nuqAsOvVDWmGH/view?usp=sharing",
   rotatingRoles: [
-    "Technology Enthusiast",
+    "AI/ML & Computer Vision Builder",
     "Community Builder",
-    "Hackathon Organizer",
-    "AI/ML Explorer",
+    "7× Hackathon Organizer",
+    "Full-Stack Engineer",
   ],
 };
 
@@ -150,28 +155,28 @@ export const ABOUT = {
     "Emerging Technologies",
   ],
   quickStats: [
-    { label: "CGPA", value: "9.48", note: "B.Tech CSE · UEM Jaipur" },
+    { label: "CGPA", value: "9.48", note: "B.Tech CSE (AI/ML) · UEM Jaipur" },
     { label: "Registrations", value: "5K+", note: "AceHack 5.0 edition" },
     { label: "Hackathons", value: "7+", note: "Organized end-to-end" },
     { label: "Students Reached", value: "500+", note: "Communities & events" },
   ],
   education: [
     {
-      degree: "B.Tech — Computer Science & Engineering",
+      degree: "B.Tech — Computer Science & Engineering (AI/ML)",
       institution: "University of Engineering & Management, Jaipur",
-      duration: "2023 – 2027",
-      score: "9.48 CGPA",
+      duration: "Jul 2023 – May 2027",
+      score: "9.48 / 10 CGPA",
     },
     {
       degree: "Senior Secondary (12th Science)",
       institution: "Rajasthan Board of Secondary Education",
-      duration: "2023",
+      duration: "Mar 2023",
       score: "96%",
     },
     {
       degree: "Secondary (10th)",
       institution: "Rajasthan Board of Secondary Education",
-      duration: "2021",
+      duration: "Mar 2021",
       score: "95%",
     },
   ],
@@ -264,64 +269,64 @@ export const EXPERIENCE_ROLES: TimelineRole[] = [
 
 export const EARLIER_CONTRIBUTIONS = [
   {
-    role: "Head of Graphics",
-    org: "GDG UEMJ",
-    desc: "Built the visual identity, event assets, and campaign creatives for campus developer events and workshops.",
+    role: "Former Head of Graphics",
+    org: "TSS UEMJ",
+    desc: "Contributed to event branding, visual identity, and digital communications across technical society initiatives.",
   },
   {
-    role: "Head of Graphics",
-    org: "TSS UEMJ",
-    desc: "Led design direction and visual storytelling across technical society initiatives, posters, and digital communications.",
+    role: "Former Head of Graphics",
+    org: "GDG UEMJ",
+    desc: "Designed campaign creatives, visual assets, and branding for campus developer events and workshops.",
   },
 ];
 
 export const VIRTUAL_PROGRAMS: VirtualProgram[] = [
   {
-    role: "AWS Cloud Virtual Internship",
+    role: "AI-Powered Cloud Engineer Virtual Internship",
     org: "EduSkills Foundation",
-    period: "Oct – Dec 2025",
-    desc: "EC2 provisioning, S3 storage, IAM policies, and core cloud architecture design.",
-    tags: ["AWS", "Cloud Architecture"],
-  },
-  {
-    role: "AI-Powered Cloud Engineering Program",
-    org: "EduSkills Foundation",
-    period: "Jul – Sep 2025",
+    period: "Jan 2026 – Mar 2026 (Remote)",
     desc: "Hands-on with AI services on AWS — model deployment, inference endpoints, and cloud-native ML workflows.",
     tags: ["AWS", "AI/ML"],
   },
   {
+    role: "AWS Cloud Virtual Internship",
+    org: "EduSkills Foundation",
+    period: "Oct 2025 – Dec 2025 (Remote)",
+    desc: "EC2 provisioning, S3 storage, IAM policies, and core cloud architecture design.",
+    tags: ["AWS", "Cloud Architecture"],
+  },
+  {
     role: "Google AI-ML Virtual Internship",
     org: "EduSkills Foundation",
-    period: "Jul – Sep 2025",
+    period: "Jul 2025 – Sep 2025 (Remote)",
     desc: "Supervised learning models, preprocessing pipelines, and evaluation using TensorFlow fundamentals.",
     tags: ["TensorFlow", "ML"],
   },
   {
-    role: "Cybersecurity Program",
-    org: "EduSkills Foundation (PaloAlto)",
-    period: "Apr – Jun 2025",
+    role: "PaloAlto Cybersecurity Virtual Internship",
+    org: "EduSkills Foundation",
+    period: "Apr 2025 – Jun 2025 (Remote)",
     desc: "Threat modeling, penetration testing concepts, and network security fundamentals.",
     tags: ["Cybersecurity", "Networks"],
   },
   {
-    role: "Data Engineering Track",
+    role: "AWS Data Engineering Virtual Internship",
     org: "EduSkills Foundation",
-    period: "Jan – Mar 2025",
+    period: "Jan 2025 – Mar 2025 (Remote)",
     desc: "ETL pipeline concepts and data transformation workflows on AWS.",
     tags: ["ETL", "Data Pipelines"],
   },
   {
-    role: "AWS Cloud Foundations",
+    role: "AWS Cloud Virtual Internship",
     org: "EduSkills Foundation",
-    period: "Oct – Dec 2024",
+    period: "Oct 2024 – Dec 2024 (Remote)",
     desc: "Core AWS services, cloud economics, and foundational architecture principles.",
     tags: ["AWS", "EC2", "S3"],
   },
   {
-    role: "Embedded Systems Program",
+    role: "Embedded System Developer Virtual Internship",
     org: "EduSkills Foundation",
-    period: "Jul – Sep 2024",
+    period: "Jul 2024 – Sep 2024 (Remote)",
     desc: "Introduction to embedded system design and connected IoT fundamentals.",
     tags: ["Embedded", "IoT"],
   },
@@ -332,84 +337,145 @@ export const PROJECTS: ProjectCaseStudy[] = [
     slug: "farmflow",
     index: "01",
     title: "FarmFlow",
-    tagline: "Intelligent agricultural decision-support & workflow platform built beyond simple CRUD.",
-    category: "Flagship · AI/ML & Full-Stack",
+    tagline:
+      "Full-stack geospatial platform for agricultural drainage, terrain elevation analysis, and precision land grading.",
+    category: "Flagship · Geospatial & Full-Stack",
     status: "Flagship",
     year: "2026",
     featured: true,
     visualTheme: "farmflow",
     overview:
-      "FarmFlow is my flagship engineering project — an intelligent, modular platform designed to go beyond basic record-keeping and bring structured workflows, data-driven insights, and AI-assisted guidance to agricultural operations.",
+      "FarmFlow is my flagship engineering project — a full-stack geospatial application built for farm mapping, terrain and elevation analysis, and precision land grading support.",
     problem:
-      "Most student agri-tech apps stop at simple CRUD dashboards that store crop names without helping anyone make better decisions. Real agricultural workflows are fragmented across weather shifts, field logs, inventory tracking, and delayed advisory support.",
+      "Poor field drainage and uneven terrain cause water accumulation, crop stress, and inefficient irrigation. Most student agri-tech apps stop at simple CRUD logs without giving farmers or planners actual spatial terrain insight.",
     solution:
-      "FarmFlow combines structured operational workflows with a service-oriented backend and an AI/ML advisory layer — turning raw field inputs into actionable recommendations, streamlined status tracking, and clean decision interfaces.",
+      "FarmFlow processes spatial elevation datasets with NumPy and FastAPI on the backend and renders interactive map visualizations in Next.js, TypeScript, and Leaflet — surfacing water-accumulation zones and actionable drainage recommendations.",
     architecture: {
       summary:
-        "Designed as a decoupled full-stack architecture separating the interactive web client, API orchestration layer, intelligent recommendation services, and persistent data storage so each module can evolve independently.",
+        "Decoupled geospatial stack pairing numerical terrain computation in Python with an interactive browser-based mapping client.",
       layers: [
         {
-          label: "Presentation Layer",
-          tech: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+          label: "Interactive Map Client",
+          tech: ["Next.js", "TypeScript", "Leaflet"],
           detail:
-            "Responsive dashboard views, structured forms, status timelines, and clear visual hierarchy for low-friction field operations.",
+            "Interactive farm mapping canvas rendering terrain layers, elevation overlays, and water-accumulation highlights.",
         },
         {
-          label: "API & Workflow Engine",
+          label: "Geospatial API Layer",
           tech: ["FastAPI", "Python", "REST APIs"],
           detail:
-            "Typed request validation, modular domain endpoints, authentication hooks, and structured workflow state transitions.",
+            "Typed endpoints serving processed spatial tiles, elevation queries, and land-grading analysis payloads.",
         },
         {
-          label: "Intelligence Layer",
-          tech: ["Machine Learning", "Gemini API", "Data Science"],
+          label: "Terrain & Elevation Processing",
+          tech: ["NumPy", "Geospatial Analysis"],
           detail:
-            "Data-backed analysis and AI-assisted advisory endpoints that translate structured inputs into clear, contextual recommendations.",
-        },
-        {
-          label: "Data & Deployment",
-          tech: ["SQL", "Git/GitHub", "Cloud-Ready"],
-          detail:
-            "Normalized relational schema for farms, activities, and telemetry records with reproducible API testing via Postman.",
+            "Numerical array pipelines analyzing elevation gradients, depression/accumulation zones, and drainage flow guidance.",
         },
       ],
     },
     contribution: [
-      "Architected the end-to-end system blueprint covering user workflows, API boundaries, and modular data flow.",
-      "Designed and implemented the frontend interface with emphasis on clarity, responsiveness, and editorial visual polish.",
-      "Integrated the intelligent advisory layer and structured backend endpoints to move beyond static CRUD forms.",
-      "Documented system design decisions and prepared the repository for iterative deployment and live demos.",
+      "Developed the full-stack geospatial application spanning farm mapping, terrain/elevation analysis, and precision land grading support.",
+      "Built spatial dataset processing pipelines with NumPy and exposed clean analytical endpoints through FastAPI.",
+      "Rendered interactive map visualizations using Next.js, TypeScript, and Leaflet to highlight water-accumulation areas and drainage recommendations.",
     ],
     keyTakeaway:
-      "Building a product with real technical depth means designing clear domain boundaries and intelligent workflows first — not just adding screens to a database.",
+      "Combining numerical geospatial processing with intuitive interactive mapping turns complex terrain datasets into decisions anyone in the field can actually act on.",
     screenshots: [
       {
-        title: "Operations Command Overview",
-        caption: "Replace with live FarmFlow dashboard screenshot before publishing.",
+        title: "Interactive Farm Map & Elevation View",
+        caption: "Replace with live FarmFlow Leaflet map screenshot before publishing.",
         aspect: "wide",
       },
       {
-        title: "AI Advisory & Field Insights",
-        caption: "Replace with live recommendation engine screen capture.",
+        title: "Water-Accumulation Analysis",
+        caption: "Replace with real elevation/accumulation heatmap screen.",
         aspect: "tall",
       },
       {
-        title: "Workflow Timeline & Logs",
-        caption: "Replace with real task/field tracking interface capture.",
+        title: "Drainage & Grading Recommendations",
+        caption: "Replace with real grading recommendation view.",
         aspect: "tall",
       },
     ],
-    tech: ["Next.js", "TypeScript", "Python", "FastAPI", "AI/ML", "Gemini API"],
+    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "Leaflet", "NumPy"],
     metrics: [
-      { label: "Role", value: "System Design & Build" },
+      { label: "Domain", value: "Geospatial AgriTech" },
+      { label: "Stack", value: "FastAPI · Next.js · Leaflet" },
       { label: "Tier", value: "Flagship Case Study" },
-      { label: "Focus", value: "Workflows + AI/ML" },
+    ],
+    githubUrl: "https://github.com/mrincredibletx",
+  },
+  {
+    slug: "ai-university-monitoring",
+    index: "02",
+    title: "AI-Powered University Monitoring & Attendance System",
+    tagline:
+      "End-to-end computer vision pipeline for automated student identification, attendance tracking, and classroom analytics.",
+    category: "Computer Vision · ML",
+    status: "Live",
+    year: "2025",
+    visualTheme: "monitoring",
+    overview:
+      "An end-to-end computer vision monitoring system automating student identification, attendance logging, and classroom oversight through a SQL-backed Flask analytics dashboard.",
+    problem:
+      "Manual roll-call attendance consumes valuable classroom time and lacks structured analytics or real-time monitoring visibility across university sessions.",
+    solution:
+      "Combines OpenCV frame capture, image preprocessing, face encoding, and recognition workflows with a SQL database and a Flask web dashboard for live attendance management and reporting.",
+    architecture: {
+      summary:
+        "Modular computer vision pipeline feeding structured recognition events into a relational backend and analytics UI.",
+      layers: [
+        {
+          label: "Computer Vision Pipeline",
+          tech: ["Python", "OpenCV", "Face Recognition"],
+          detail:
+            "Real-time frame capture, preprocessing, facial encoding, and automated identity matching.",
+        },
+        {
+          label: "Recognition & ML Layer",
+          tech: ["Machine Learning", "Image Preprocessing"],
+          detail:
+            "Reliable identification workflows balancing frame speed and recognition accuracy across classroom lighting.",
+        },
+        {
+          label: "Database & Analytics Dashboard",
+          tech: ["SQL", "Flask"],
+          detail:
+            "Persistent attendance logs, student records, and an interactive Flask dashboard for management and analytics.",
+        },
+      ],
+    },
+    contribution: [
+      "Engineered the end-to-end computer vision pipeline for automated student identification, attendance tracking, and classroom monitoring using Python, OpenCV, and face recognition.",
+      "Integrated frame capture, image preprocessing, encoding, and recognition workflows with a SQL-backed database.",
+      "Built the Flask dashboard for structured attendance management and analytics reporting.",
+    ],
+    keyTakeaway:
+      "Real-world computer vision reliability depends as much on clean preprocessing and data integration as on the recognition model itself.",
+    screenshots: [
+      {
+        title: "Live Recognition Feed",
+        caption: "Replace with real OpenCV classroom recognition capture.",
+        aspect: "wide",
+      },
+      {
+        title: "Flask Attendance Dashboard",
+        caption: "Replace with real SQL-backed analytics dashboard screen.",
+        aspect: "tall",
+      },
+    ],
+    tech: ["Python", "OpenCV", "Face Recognition", "Machine Learning", "SQL", "Flask"],
+    metrics: [
+      { label: "Domain", value: "Computer Vision" },
+      { label: "Backend", value: "Flask · SQL" },
+      { label: "Focus", value: "Automated Attendance" },
     ],
     githubUrl: "https://github.com/mrincredibletx",
   },
   {
     slug: "blockchain-jury-system",
-    index: "02",
+    index: "03",
     title: "Blockchain Jury System",
     tagline: "Verifiable, tamper-resistant on-chain judging platform for hackathons and competitions.",
     category: "Web3 · Smart Contracts",
@@ -472,7 +538,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     slug: "diabetes-prediction-system",
-    index: "03",
+    index: "04",
     title: "Diabetes Prediction System",
     tagline: "Fast ML risk-screening web application powered by cleaned clinical feature pipelines.",
     category: "AI / ML · Data Science",
@@ -535,7 +601,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     slug: "rakesh-portfolio-2026",
-    index: "04",
+    index: "05",
     title: "Personal Brand Platform",
     tagline: "Obsidian editorial portfolio engineered for Technology × Leadership × Execution.",
     category: "Design Engineering · Web",
@@ -684,37 +750,37 @@ export const ECOSYSTEM = {
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    id: "ieee-fpga",
+    id: "ieee-fpga-eaic",
     category: "Research",
-    title: "Intelligent FPGA-Based Vehicle Accident Reporting System",
-    issuer: "IEEE Xplore · Presented at NIT Jalandhar",
-    year: "Published",
+    title: "An Intelligent FPGA-Based Vehicle Accident Reporting System for Real-Time Emergency Response",
+    issuer: "EAIC 2025 · NIT Jalandhar",
+    year: "2025",
     description:
-      "Co-authored research publication exploring FPGA-based intelligent vehicle accident detection and automated reporting. Exact DOI and author citation ready to attach.",
-    proofLabel: "Publication Record",
-    highlight: "IEEE Xplore Co-Author",
+      "Published in The 2025 International Conference on Electronics, AI and Computing (EAIC), NIT Jalandhar. Real-time emergency response architecture accelerated on FPGA hardware.",
+    proofLabel: "Published Paper",
+    highlight: "EAIC 2025 · NIT Jalandhar",
+  },
+  {
+    id: "ieee-tp53-emergin",
+    category: "Research",
+    title: "A CAM-Based Hamming-Distance FPGA Accelerator for TP53 Mutation Detection",
+    issuer: "3rd IEEE EmergIN' 2027 · NIET Greater Noida",
+    year: "2027",
+    description:
+      "Accepted / publishing in the 3rd IEEE International Conference (EmergIN' 2027), NIET Greater Noida — exploring hardware-accelerated CAM Hamming-distance computation for TP53 mutation detection.",
+    proofLabel: "IEEE Publication",
+    highlight: "IEEE EmergIN' 2027",
   },
   {
     id: "academic-uem",
     category: "Academic",
     title: "University Academic Distinction",
     issuer: "UEM Jaipur & RBSE",
-    year: "2021 – 2026",
+    year: "2021 – 2027",
     description:
-      "Consistent academic excellence: 9.48 CGPA in B.Tech CSE, first-year second-rank recognition at UEM Jaipur, 96% in RBSE Class 12 (Science), and 95% in RBSE Class 10.",
+      "Consistent academic excellence: 9.48 / 10 CGPA in B.Tech CSE (AI/ML), first-year second-rank recognition at UEM Jaipur, 96% in RBSE Class 12 (Science), and 95% in RBSE Class 10.",
     proofLabel: "Academic Transcript",
     highlight: "9.48 CGPA · Rank 2 (Yr 1)",
-  },
-  {
-    id: "nptel-python-ds",
-    category: "Certification",
-    title: "NPTEL Certifications",
-    issuer: "IIT / SWAYAM — NPTEL",
-    year: "Certified",
-    description:
-      "Completed three NPTEL courses: Joy of Computing using Python, Python for Data Science, and Developing Soft Skills. Ready for score/grade badge attachment.",
-    proofLabel: "3 NPTEL Certificates",
-    highlight: "Python · Data Science",
   },
   {
     id: "acehack-leadership",
@@ -729,10 +795,21 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     image: "/about-cinematic-bg.jpeg",
   },
   {
+    id: "nptel-certs",
+    category: "Certification",
+    title: "NPTEL Certifications",
+    issuer: "IIT / SWAYAM — NPTEL",
+    year: "Certified",
+    description:
+      "The Joy of Computing Using Python, Python For Data Science, and Developing Soft Skills and Personality.",
+    proofLabel: "3 NPTEL Certificates",
+    highlight: "Python · Data Science",
+  },
+  {
     id: "ux-cambridge",
     category: "Certification",
     title: "Foundations of UX Design & Linguaskill Business",
-    issuer: "Coursera (Google) · Cambridge",
+    issuer: "Coursera · Cambridge University",
     year: "Certified",
     description:
       "Cross-disciplinary credentials covering human-centered UX foundations and professional business communication.",
@@ -757,84 +834,106 @@ export const SKILL_GROUPS: SkillGroup[] = [
     area: "Languages",
     description: "Core programming languages for systems, web, and ML.",
     items: [
-      { name: "Python", tip: "Primary language for AI/ML, FastAPI & scripting" },
+      { name: "Python", tip: "Primary language for AI/ML, Computer Vision, FastAPI & scripting" },
       { name: "Java", tip: "DSA & object-oriented coursework" },
-      { name: "JavaScript", tip: "ES6+, async patterns & interactive UI" },
-      { name: "TypeScript", tip: "Typed React & Next.js applications" },
-      { name: "SQL", tip: "Relational queries & schema design" },
+      { name: "SQL", tip: "Relational queries & attendance/project databases" },
       { name: "C", tip: "Systems programming fundamentals" },
+      { name: "TypeScript", tip: "Typed Next.js & geospatial frontend apps" },
+      { name: "JavaScript", tip: "ES6+, async patterns & interactive UI" },
     ],
   },
   {
-    area: "Frontend",
-    description: "Interactive interfaces with crisp editorial hierarchy.",
+    area: "Computer Vision",
+    description: "Real-time frame processing and automated monitoring.",
     items: [
-      { name: "React", tip: "Component architecture & Web3 UI" },
-      { name: "Next.js", tip: "App Router & static export portfolios" },
-      { name: "Tailwind CSS", tip: "Design tokens & responsive layouts" },
+      { name: "OpenCV", tip: "Used in AI-Powered University Monitoring System" },
+      { name: "Face Recognition", tip: "Automated student identification & tracking" },
+      { name: "Image Preprocessing", tip: "Frame capture & pipeline conditioning" },
+      { name: "Image-Based Monitoring", tip: "End-to-end classroom analytics workflow" },
     ],
   },
   {
-    area: "Backend",
-    description: "Modular APIs and typed Python web services.",
+    area: "ML & AI",
+    description: "Predictive modeling, data workflows, and LLM apps.",
     items: [
-      { name: "FastAPI", tip: "Modular REST APIs & workflow backends" },
-      { name: "Flask", tip: "Lightweight Python API services" },
+      { name: "Machine Learning", tip: "Supervised learning & model pipelines" },
+      { name: "Deep Learning", tip: "Neural network & TensorFlow/PyTorch fundamentals" },
+      { name: "Data Preprocessing", tip: "Cleaning, encoding & transformation" },
+      { name: "Feature Engineering", tip: "Signal extraction for tabular & vision data" },
+      { name: "Model Evaluation", tip: "Metrics, validation & tuning" },
+      { name: "EDA", tip: "Exploratory Data Analysis & insights" },
     ],
   },
   {
-    area: "AI & ML",
-    description: "Data pipelines, predictive modeling, and LLM apps.",
+    area: "Libraries & Frameworks",
+    description: "Full-stack web, geospatial, and ML engineering stack.",
     items: [
-      { name: "Machine Learning", tip: "Supervised learning & model evaluation" },
-      { name: "Data Science", tip: "Cleaning, exploration & visualization" },
-      { name: "Gemini API", tip: "AI-assisted advisory & LLM integration" },
-      { name: "LLMs", tip: "Prompt design & applied workflows" },
-      { name: "Scikit-learn", tip: "Used in Diabetes Prediction System" },
-      { name: "Pandas / NumPy", tip: "Feature pipelines & numerical computing" },
+      { name: "Next.js", tip: "FarmFlow frontend & this portfolio" },
+      { name: "FastAPI", tip: "FarmFlow geospatial processing backend" },
+      { name: "Flask", tip: "Attendance system analytics dashboard" },
+      { name: "Leaflet", tip: "Interactive terrain & farm map visualizations" },
+      { name: "NumPy / Pandas", tip: "Spatial elevation & dataset computation" },
+      { name: "Scikit-learn", tip: "Diabetes Prediction System modeling" },
+      { name: "TensorFlow / PyTorch", tip: "Deep learning experimentation" },
+      { name: "Matplotlib", tip: "Data & evaluation visualizations" },
     ],
   },
   {
-    area: "Cloud & Tools",
-    description: "Developer workflow, cloud platforms, and API testing.",
+    area: "Tools & Cloud",
+    description: "Developer environments, geospatial tools, and cloud.",
     items: [
+      { name: "Git / GitHub", tip: "Version control, Actions & open source" },
       { name: "Google Cloud", tip: "3x Google Cloud Arcade Facilitator" },
-      { name: "AWS", tip: "Cloud Foundations certified — EC2, S3, IAM" },
-      { name: "Git", tip: "Branching, PRs & collaborative repos" },
-      { name: "GitHub", tip: "Actions, Pages & open-source workflows" },
-      { name: "Postman", tip: "API testing & endpoint validation" },
-      { name: "Figma", tip: "UI/UX wireframing & design systems" },
+      { name: "AWS", tip: "Virtual internships across EC2, S3, IAM & AI" },
+      { name: "Geospatial Analysis", tip: "Elevation, drainage & land grading in FarmFlow" },
+      { name: "Google Colab / Jupyter", tip: "Interactive ML notebooks" },
+      { name: "VS Code", tip: "Primary development environment" },
+      { name: "MATLAB", tip: "Academic engineering coursework" },
     ],
   },
   {
     area: "Emerging Tech",
-    description: "Modern AI architectures and protocol-driven workflows.",
+    description: "Next-generation AI workflows and developer tooling.",
     items: [
-      { name: "Agentic AI", tip: "Tool-using multi-step AI workflows" },
-      { name: "MCP", tip: "Model Context Protocol integrations" },
-      { name: "Generative AI", tip: "Applied GenAI prototyping & UX" },
+      { name: "Generative AI", tip: "LLM-powered apps & rapid prototyping" },
+      { name: "Gemini API", tip: "Applied AI integration & prompting" },
+      { name: "Agentic AI", tip: "Multi-step tool-using AI systems" },
+      { name: "MCP", tip: "Model Context Protocol workflows" },
     ],
   },
   {
-    area: "CS Fundamentals",
-    description: "Strong core engineering foundations beyond frameworks.",
+    area: "Core CS",
+    description: "Strong theoretical foundations beyond frameworks.",
     items: [
-      { name: "DSA", tip: "Active problem-solving on LeetCode & HackerRank" },
-      { name: "OOP", tip: "Design patterns & SOLID principles" },
-      { name: "DBMS", tip: "Normalization, ER models & SQL tuning" },
-      { name: "OS", tip: "Scheduling, concurrency & memory" },
-      { name: "CN", tip: "OSI/TCP-IP & networking basics" },
+      { name: "DSA", tip: "Algorithms & data structures problem-solving" },
+      { name: "OOP", tip: "Modular design principles" },
+      { name: "DBMS", tip: "ER modeling, normalization & SQL" },
+      { name: "Operating Systems", tip: "Scheduling, concurrency & memory" },
+      { name: "Computer Networks", tip: "OSI/TCP-IP & protocol fundamentals" },
+      { name: "Statistics & Probability", tip: "Mathematical core for ML & EDA" },
     ],
   },
   {
-    area: "Leadership",
-    description: "Scaling student chapters and multi-city tech events.",
+    area: "Design Tools",
+    description: "Visual communication and community event branding.",
     items: [
-      { name: "Team Management", tip: "Leading ACM, GDG & hackathon teams" },
-      { name: "Event Operations", tip: "5,000+ registration flagship execution" },
-      { name: "Partnerships", tip: "Sponsor & ecosystem coordination" },
-      { name: "Public Speaking", tip: "Keynotes, workshops & 200+ audiences" },
-      { name: "Community Building", tip: "Growing student developer ecosystems" },
+      { name: "Figma", tip: "UI/UX wireframes & layout systems" },
+      { name: "Illustrator", tip: "Vector graphics for tech societies" },
+      { name: "Inkscape", tip: "Open-source vector editing" },
+      { name: "Canva", tip: "Rapid event posters & branding assets" },
+    ],
+  },
+  {
+    area: "Soft Skills & Leadership",
+    description: "Executing teams, partnerships, and flagship events.",
+    items: [
+      { name: "Leadership", tip: "ACM Chair · GDG Lead · AceHack 5.0" },
+      { name: "Problem-Solving", tip: "Engineering & live event operations" },
+      { name: "Critical Thinking", tip: "Structured decision-making under constraints" },
+      { name: "Communication", tip: "Keynotes, mentoring & partner outreach" },
+      { name: "Teamwork", tip: "Cross-functional hackathon execution" },
+      { name: "Time Management", tip: "Balancing 9.48 CGPA with 27+ events" },
+      { name: "Attention to Detail", tip: "Quality across code, design & logistics" },
     ],
   },
 ];
