@@ -113,43 +113,66 @@ body::before {
 @media (hover: hover) and (pointer: fine) {
   body.has-custom-cursor,
   body.has-custom-cursor a,
-  body.has-custom-cursor button {
-    cursor: none;
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: none !important;
   }
 }
 
-.cursor-dot {
+.custom-cursor-layer {
   position: fixed;
   top: 0;
   left: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--accent);
   pointer-events: none;
-  z-index: 99999;
+  z-index: 2147483646;
   will-change: transform;
 }
 
-.cursor-ring {
+.custom-cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
   border-radius: 9999px;
-  border: 1px solid var(--accent-border);
+  background: #A3E635;
+  border: 1.5px solid #0B0D10;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 10px rgba(163, 230, 53, 0.6);
   pointer-events: none;
-  z-index: 99998;
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  z-index: 2147483647;
+  transition: width 0.16s ease, height 0.16s ease, opacity 0.2s ease;
   will-change: transform;
 }
 
-.cursor-ring.hovering {
-  width: 56px;
-  height: 56px;
-  border-color: var(--accent);
-  background: var(--accent-soft);
+@keyframes cursor-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cursor-ripple-burst {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.9;
+    border-width: 2px;
+  }
+  100% {
+    width: 68px;
+    height: 68px;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.cursor-ripple {
+  position: fixed;
+  border-radius: 9999px;
+  border: 2px solid #A3E635;
+  box-shadow: 0 0 0 1px rgba(11, 13, 16, 0.45);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2147483645;
+  animation: cursor-ripple-burst 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ─── EDITORIAL GRID & HAIRLINES ─── */
