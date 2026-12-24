@@ -105,7 +105,7 @@ export const SITE = {
     followers: "4K+",
   },
   resume:
-    "https://drive.google.com/file/d/1k0PclNwKItt6miyHDZ3nuqAsOvVDWmGH/view?usp=sharing",
+    "https://drive.google.com/file/d/1oVwt4VRZ_ji-13sFR0USZiiUcDix4FF4/view",
   rotatingRoles: [
     "AI/ML & Computer Vision Builder",
     "Community Builder",
