@@ -1,38 +1,67 @@
 import type { Metadata } from "next";
-import { DM_Sans, Syne } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import CustomCursor from "@/components/CustomCursor";
+import { SITE } from "@/data/portfolio";
 
-const dmSans = DM_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-space-grotesk",
   weight: ["400", "500", "600", "700"],
 });
 
-const syne = Syne({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["700", "800"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Rakesh Bangra — Builder, Not Just a Student",
-  description:
-    "B.Tech CSE · 9.48 CGPA · ACM Chapter Chairperson · Building full-stack apps and exploring AI/ML. Looking for internship and SDE roles.",
+  title: SITE.title,
+  description: SITE.description,
   keywords: [
     "Rakesh Bangra",
-    "Full Stack Developer",
-    "AI ML",
-    "Portfolio",
+    "AI/ML",
+    "Software Developer",
+    "Community Builder",
+    "AceHack",
+    "GDG UEM Jaipur",
+    "ACM UEMJ",
     "UEM Jaipur",
-    "ACM Chairperson",
+    "FarmFlow",
+    "Portfolio",
   ],
   openGraph: {
-    title: "Rakesh Bangra — Builder, Not Just a Student",
-    description:
-      "I build things that actually work. Full-stack developer, AI/ML explorer, and tech community leader.",
+    title: SITE.title,
+    description: SITE.description,
     type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
   },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('rb-theme');
+    var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -40,9 +69,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${dmSans.variable} ${syne.variable} antialiased`}>
-        {children}
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body
+        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+      >
+        <ThemeProvider>
+          <CustomCursor />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

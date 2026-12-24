@@ -1,152 +1,139 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
-
-const categories = [
-  {
-    name: "Languages",
-    icon: "💻",
-    skills: [
-      { name: "Python", tip: "Primary language for ML projects and scripting" },
-      { name: "Java", tip: "DSA + OOP coursework" },
-      { name: "C", tip: "Systems programming fundamentals" },
-      { name: "SQL", tip: "Database queries and management" },
-    ],
-  },
-  {
-    name: "CS Fundamentals",
-    icon: "🧠",
-    skills: [
-      { name: "DSA", tip: "Active problem-solving on LeetCode & HackerRank" },
-      { name: "OOP", tip: "Design patterns, SOLID principles" },
-      { name: "DBMS", tip: "Normalization, ER models, SQL optimization" },
-      { name: "OS", tip: "Process scheduling, memory management" },
-      { name: "CN", tip: "OSI/TCP-IP, socket programming basics" },
-    ],
-  },
-  {
-    name: "Web",
-    icon: "🌐",
-    skills: [
-      { name: "HTML/CSS", tip: "Responsive layouts, Flexbox, Grid" },
-      { name: "JavaScript", tip: "ES6+, DOM manipulation, async patterns" },
-      { name: "React", tip: "Learning — used in Blockchain Jury System" },
-      { name: "Next.js", tip: "Used to build this portfolio" },
-      { name: "Tailwind CSS", tip: "Utility-first CSS framework" },
-    ],
-  },
-  {
-    name: "AI / ML (Exposure)",
-    icon: "🤖",
-    skills: [
-      { name: "Scikit-learn", tip: "Used for Diabetes Prediction project" },
-      { name: "Pandas", tip: "Data cleaning & transformation" },
-      { name: "NumPy", tip: "Numerical computing basics" },
-      { name: "Google Colab", tip: "Primary ML experimentation environment" },
-      { name: "Prompt Engineering", tip: "Designing effective LLM prompts" },
-    ],
-  },
-  {
-    name: "Tools & Platforms",
-    icon: "🔧",
-    skills: [
-      { name: "Git/GitHub", tip: "Version control, branching, PRs" },
-      { name: "Figma", tip: "UI/UX prototyping and wireframing" },
-      { name: "MATLAB", tip: "Academic coursework" },
-      { name: "Illustrator", tip: "Graphics design for tech societies" },
-      { name: "Canva", tip: "Quick event posters and marketing" },
-    ],
-  },
-  {
-    name: "Cloud (Certified)",
-    icon: "☁️",
-    skills: [
-      { name: "AWS", tip: "AWS Cloud Foundations certified — EC2, S3, IAM" },
-      { name: "GCP", tip: "Google Arcade Facilitator — 3x" },
-    ],
-  },
-];
+import { BEYOND_TECH, SKILL_GROUPS } from "@/data/portfolio";
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const displayed = activeCategory ? categories.filter((c) => c.name === activeCategory) : categories;
-
   return (
-    <section id="skills" className="py-32 px-6 relative max-w-7xl mx-auto section-glow">
-      <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7 }}>
-        <h2 className="font-display text-4xl md:text-5xl font-extrabold mb-3 flex items-center gap-4">
-          <span className="text-purple-400/70 font-mono text-xl font-normal">03.</span>
-          Skills
-        </h2>
-        <p className="text-gray-500 text-base mb-8 max-w-lg">
-          Honest list. Hover any skill for context.
-        </p>
-
-        {/* Category filter */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          <button
-            onClick={() => setActiveCategory(null)}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-full border transition-all duration-300 ${
-              !activeCategory
-                ? "text-white bg-white/[0.08] border-white/[0.15]"
-                : "text-gray-500 bg-transparent border-white/[0.06] hover:text-white hover:border-white/[0.12]"
-            }`}
-          >
-            All
-          </button>
-          {categories.map((cat) => (
-            <button
-              key={cat.name}
-              onClick={() => setActiveCategory(activeCategory === cat.name ? null : cat.name)}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-full border transition-all duration-300 ${
-                activeCategory === cat.name
-                  ? "text-white bg-white/[0.08] border-white/[0.15]"
-                  : "text-gray-500 bg-transparent border-white/[0.06] hover:text-white hover:border-white/[0.12]"
-              }`}
+    <section
+      id="skills"
+      className="py-24 md:py-32 relative"
+      style={{ borderBottom: "1px solid var(--border)" }}
+    >
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55 }}
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+        >
+          <div>
+            <p className="font-mono-meta text-[11px] uppercase tracking-[0.22em] mb-4" style={{ color: "var(--accent)" }}>
+              07 / Skills &amp; Capabilities
+            </p>
+            <h2
+              className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[clamp(2.25rem,5vw,4rem)]"
+              style={{ color: "var(--text)" }}
             >
-              {cat.icon} {cat.name}
-            </button>
-          ))}
-        </div>
+              The tools I work with.
+              <br />
+              The skills I bring.
+            </h2>
+          </div>
+          <p className="text-sm max-w-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
+            Grouped honestly by discipline — no artificial proficiency percentages.
+          </p>
+        </motion.div>
 
-        {/* Skill cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {displayed.map((cat, idx) => (
+        {/* Clean Editorial Capabilities Grid */}
+        <div
+          className="rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+          style={{
+            border: "1px solid var(--border)",
+            backgroundColor: "var(--surface)",
+          }}
+        >
+          {SKILL_GROUPS.map((group, idx) => (
             <motion.div
-              key={cat.name}
-              initial={{ opacity: 0, y: 20 }}
+              key={group.area}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.06 }}
-              whileHover={{ y: -4 }}
-              className="group glass rounded-2xl p-6 hover:border-white/[0.1] transition-all duration-400 cursor-default"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: idx * 0.04 }}
+              className="p-6 flex flex-col justify-between gap-5 transition-colors duration-200 hover:bg-black/[0.03]"
+              style={{
+                borderRight: "1px solid var(--border)",
+                borderBottom: "1px solid var(--border)",
+              }}
             >
-              <div className="flex items-center gap-2.5 mb-5">
-                <span className="text-xl">{cat.icon}</span>
-                <h3 className="text-base font-bold text-white">{cat.name}</h3>
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono-meta text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--accent)" }}>
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="font-display text-lg font-semibold mb-1.5" style={{ color: "var(--text)" }}>
+                  {group.area}
+                </h3>
+                <p className="text-xs leading-relaxed mb-4" style={{ color: "var(--text-muted)" }}>
+                  {group.description}
+                </p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill, sIdx) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: sIdx * 0.05 }}
-                    className="tooltip-wrapper"
+
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="font-mono-meta text-[11px] px-2.5 py-1 rounded-lg"
+                    style={{
+                      backgroundColor: "var(--bg)",
+                      color: "var(--text-secondary)",
+                      border: "1px solid var(--border)",
+                    }}
                   >
-                    <span className="inline-block px-3 py-1.5 text-sm text-gray-300 bg-white/[0.03] border border-white/[0.06] rounded-xl hover:bg-cyan-500/5 hover:border-cyan-500/20 hover:text-white hover:shadow-[0_0_12px_rgba(6,182,212,0.1)] transition-all duration-300 cursor-default">
-                      {skill.name}
-                    </span>
-                    <span className="tooltip-text">{skill.tip}</span>
-                  </motion.div>
+                    {item}
+                  </span>
                 ))}
               </div>
             </motion.div>
           ))}
         </div>
-      </motion.div>
+
+        {/* Beyond Technology Subsection */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55 }}
+          className="mt-12 editorial-surface rounded-2xl p-6 sm:p-8"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4">
+              <p className="font-mono-meta text-[11px] uppercase tracking-[0.2em] mb-2" style={{ color: "var(--accent)" }}>
+                Beyond Technology
+              </p>
+              <h3 className="font-display text-2xl font-bold tracking-tight mb-2" style={{ color: "var(--text)" }}>
+                Hybrid execution.
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                Capabilities shaped through leading chapters, organizing multi-city hackathons, and collaborating across teams.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {BEYOND_TECH.map((line, i) => (
+                <div
+                  key={line}
+                  className="flex items-center gap-3 rounded-xl px-4 py-3.5"
+                  style={{
+                    backgroundColor: "var(--bg)",
+                    border: "1px solid var(--border)",
+                  }}
+                >
+                  <span className="font-mono-meta text-[11px]" style={{ color: "var(--accent)" }}>
+                    0{i + 1}
+                  </span>
+                  <span className="text-sm font-medium" style={{ color: "var(--text)" }}>
+                    {line}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

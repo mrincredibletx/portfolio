@@ -1,61 +1,65 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    // Skip on touch devices
-    if (typeof window !== "undefined" && "ontouchstart" in window) return;
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!mq.matches) return;
+
+    setEnabled(true);
+    document.body.classList.add("has-custom-cursor");
 
     const dot = dotRef.current;
     const ring = ringRef.current;
     if (!dot || !ring) return;
 
-    let mouseX = 0, mouseY = 0;
-    let ringX = 0, ringY = 0;
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let rafId = 0;
 
-    const move = (e: MouseEvent) => {
+    const handleMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      dot.style.transform = `translate(${mouseX - 3}px, ${mouseY - 3}px)`;
+      dot.style.transform = `translate3d(${mouseX - 3}px, ${mouseY - 3}px, 0)`;
+
+      const target = e.target as HTMLElement | null;
+      const isInteractive = Boolean(
+        target?.closest("a, button, [role='button'], input, textarea, [data-cursor='hover']")
+      );
+      ring.classList.toggle("hovering", isInteractive);
     };
 
     const animate = () => {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
-      ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
-      requestAnimationFrame(animate);
+      ringX += (mouseX - ringX) * 0.14;
+      ringY += (mouseY - ringY) * 0.14;
+      const half = ring.classList.contains("hovering") ? 28 : 17;
+      ring.style.transform = `translate3d(${ringX - half}px, ${ringY - half}px, 0)`;
+      rafId = requestAnimationFrame(animate);
     };
 
-    const handleHoverIn = () => ring.classList.add("hovering");
-    const handleHoverOut = () => ring.classList.remove("hovering");
-
-    document.addEventListener("mousemove", move);
-    requestAnimationFrame(animate);
-
-    // Add hover effect to interactive elements
-    const interactives = document.querySelectorAll("a, button, [role='button']");
-    interactives.forEach((el) => {
-      el.addEventListener("mouseenter", handleHoverIn);
-      el.addEventListener("mouseleave", handleHoverOut);
-    });
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    rafId = requestAnimationFrame(animate);
 
     return () => {
-      document.removeEventListener("mousemove", move);
-      interactives.forEach((el) => {
-        el.removeEventListener("mouseenter", handleHoverIn);
-        el.removeEventListener("mouseleave", handleHoverOut);
-      });
+      document.body.classList.remove("has-custom-cursor");
+      window.removeEventListener("mousemove", handleMove);
+      cancelAnimationFrame(rafId);
     };
   }, []);
 
+  if (!enabled) return null;
+
   return (
     <>
-      <div ref={dotRef} className="cursor-dot" />
-      <div ref={ringRef} className="cursor-ring" />
+      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
     </>
   );
 }

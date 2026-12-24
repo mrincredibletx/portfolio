@@ -1,128 +1,201 @@
 "use client";
 
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
-import Image from "next/image";
-import { useRef, useEffect, useState } from "react";
-
-function Counter({ target, suffix = "" }: { target: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    let current = 0;
-    const step = target / 120;
-    const timer = setInterval(() => {
-      current += step;
-      if (current >= target) { setCount(target); clearInterval(timer); }
-      else setCount(target % 1 !== 0 ? Math.round(current * 100) / 100 : Math.floor(current));
-    }, 16);
-    return () => clearInterval(timer);
-  }, [isInView, target]);
-
-  return <span ref={ref}>{target % 1 !== 0 ? count.toFixed(2) : count}{suffix}</span>;
-}
+import { motion } from "framer-motion";
+import { ABOUT } from "@/data/portfolio";
+import { assetPath } from "@/lib/utils";
 
 export default function About() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.15]);
-
-  const container = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } } };
-  const fadeUp = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
-
   return (
-    <section id="about" ref={sectionRef} className="relative overflow-hidden" style={{ minHeight: "100vh" }}>
-      {/* Cinematic BG */}
-      <motion.div className="absolute inset-0 z-0" style={{ y: bgY, scale: bgScale }}>
-        <Image src="/about-cinematic-bg.jpeg" alt="Rakesh addressing a packed auditorium" fill className="object-cover object-center" sizes="100vw" quality={85} />
-      </motion.div>
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#0B0F19] via-[#0B0F19ee] to-[#0B0F1955]" />
-      <div className="absolute inset-0 z-[1]" style={{ background: "radial-gradient(ellipse at center, transparent 35%, rgba(11,15,25,0.85) 100%)" }} />
+    <section
+      id="about"
+      className="py-24 md:py-32 relative"
+      style={{ borderBottom: "1px solid var(--border)" }}
+    >
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Section Index & Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55 }}
+          className="mb-14 md:mb-16"
+        >
+          <p className="font-mono-meta text-[11px] uppercase tracking-[0.22em] mb-4" style={{ color: "var(--accent)" }}>
+            02 / About Me
+          </p>
+          <h2
+            className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[clamp(2.25rem,5vw,4rem)]"
+            style={{ color: "var(--text)" }}
+          >
+            {ABOUT.heading}
+          </h2>
+        </motion.div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-32">
-        <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
-          <motion.h2 variants={fadeUp} className="font-display text-4xl md:text-5xl font-extrabold mb-14 flex items-center gap-4">
-            <span className="text-purple-400/70 font-mono text-xl font-normal">01.</span>
-            <span className="text-white">About Me</span>
-          </motion.h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 mb-12">
-            {/* Photo */}
-            <motion.div variants={fadeUp} className="relative group mx-auto md:mx-0 self-stretch">
-              <div className="absolute -inset-[2px] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: "conic-gradient(from 0deg, #7C3AED, #06B6D4, #7C3AED)", WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude", padding: "2px", borderRadius: "1rem" }} />
-              <div className="relative w-[240px] md:w-full h-[340px] md:h-full min-h-[340px] rounded-2xl overflow-hidden border border-white/[0.06] shadow-xl">
-                <Image src="/about-speaking.jpeg" alt="Rakesh speaking at an event" fill className="object-cover object-top group-hover:scale-105 transition-transform duration-700" sizes="280px" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <p className="text-xs text-gray-400 font-medium">Speaking at AceHack 5.0</p>
+        {/* Main Grid: Sticky Portrait + Story */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Portrait + Quick Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 lg:sticky lg:top-24 space-y-5"
+          >
+            <div
+              className="rounded-2xl overflow-hidden relative group"
+              style={{ border: "1px solid var(--border)", backgroundColor: "var(--surface)" }}
+            >
+              <div className="aspect-[4/3] relative overflow-hidden">
+                <img
+                  src={assetPath("/about-speaking.jpeg")}
+                  alt="Rakesh Bangra speaking with a microphone at a developer event"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: "linear-gradient(180deg, transparent 55%, rgba(11,13,16,0.82) 100%)",
+                  }}
+                />
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+                  <p className="font-mono-meta text-[10px] uppercase tracking-[0.2em] text-[#A3E635] mb-1">
+                    Community &amp; Stage
+                  </p>
+                  <p className="font-display text-base font-medium">
+                    Connecting builders across hackathons &amp; campuses
+                  </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Bio — honest, first-person */}
-            <motion.div variants={fadeUp} className="flex flex-col justify-center glass rounded-2xl p-7 shadow-xl">
-              <p className="text-gray-200 text-base leading-[1.8] mb-4">
-                I&apos;m Rakesh Bangra — a CS student who got tired of just studying how things work and{" "}
-                <span className="text-white font-medium">started building them instead.</span>
-              </p>
-              <p className="text-gray-300 text-[15px] leading-[1.8] mb-4">
-                I lead the <span className="text-cyan-300">ACM UEMJ student chapter</span>, which means I spend a lot of time organizing events, running hackathons, and making sure other students actually get hands-on with tech — not just theory.
-              </p>
-              <p className="text-gray-300 text-[15px] leading-[1.8] mb-4">
-                My projects aren&apos;t polished side projects made for portfolios. They&apos;re things I built because I got curious, hit a problem, or wanted to prove something could work.
-              </p>
-              <p className="text-gray-400 text-sm leading-[1.8]">
-                I&apos;m actively looking for internship or SDE roles where I can contribute from day one — I pick up fast, ship faster, and I don&apos;t wait to be told what to do next.
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Stats */}
-          <motion.div variants={fadeUp} className="grid grid-cols-3 gap-4 md:gap-6 mb-12">
-            {[
-              { label: "CGPA", value: 9.48, suffix: "" },
-              { label: "Hackathons Organized", value: 7, suffix: "+" },
-              { label: "Students Impacted", value: 200, suffix: "+" },
-            ].map((stat, i) => (
-              <div key={i} className="text-center py-6 px-4 glass rounded-2xl">
-                <p className="text-3xl md:text-4xl font-extrabold text-gradient font-display mb-1">
-                  <Counter target={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest font-medium">{stat.label}</p>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Education */}
-          <motion.div variants={fadeUp} className="glass rounded-2xl p-7 shadow-xl">
-            <h3 className="text-lg font-bold mb-6 text-white border-b border-white/[0.06] pb-3 flex items-center gap-2">
-              <span className="text-purple-400">🎓</span> Education
-            </h3>
-            <div className="space-y-5">
-              {[
-                { degree: "B.Tech — Computer Science & Engineering", institution: "University of Engineering & Management, Jaipur", duration: "2023 – 2027", score: "CGPA: 9.48" },
-                { degree: "Senior Secondary (12th Science)", institution: "Rajasthan Board of Secondary Education", duration: "2023", score: "96%" },
-                { degree: "Secondary (10th)", institution: "Rajasthan Board of Secondary Education", duration: "2021", score: "95%" },
-              ].map((item, i) => (
-                <motion.div key={i} initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className="relative pl-5 border-l-2 border-purple-500/25">
-                  <span className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-purple-500" />
-                  <h4 className="text-base font-semibold text-white">{item.degree}</h4>
-                  <p className="text-gray-500 text-sm mt-0.5">{item.institution}</p>
-                  <div className="flex gap-2 mt-1.5">
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.05] text-gray-400">{item.duration}</span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/15 text-emerald-300 font-medium">{item.score}</span>
-                  </div>
-                </motion.div>
+            {/* Compact Editorial Stat Grid */}
+            <div className="grid grid-cols-2 gap-3">
+              {ABOUT.quickStats.map((stat) => (
+                <div key={stat.label} className="editorial-surface rounded-xl p-4">
+                  <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
+                    {stat.value}
+                  </p>
+                  <p className="font-mono-meta text-[10px] uppercase tracking-[0.16em] mt-1" style={{ color: "var(--accent)" }}>
+                    {stat.label}
+                  </p>
+                  <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
+                    {stat.note}
+                  </p>
+                </div>
               ))}
             </div>
           </motion.div>
-        </motion.div>
+
+          {/* Right Narrative + Education */}
+          <div className="lg:col-span-7 space-y-12">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6 }}
+              className="space-y-5"
+            >
+              {ABOUT.paragraphs.map((text, idx) => (
+                <p
+                  key={idx}
+                  className={
+                    idx === 0
+                      ? "font-display text-xl sm:text-2xl font-medium leading-[1.45] tracking-[-0.015em]"
+                      : "text-[15px] sm:text-base leading-[1.8]"
+                  }
+                  style={{ color: idx === 0 ? "var(--text)" : "var(--text-secondary)" }}
+                >
+                  {text}
+                </p>
+              ))}
+            </motion.div>
+
+            {/* Personal Interests Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55 }}
+              className="pt-8"
+              style={{ borderTop: "1px solid var(--border)" }}
+            >
+              <p className="font-mono-meta text-[11px] uppercase tracking-[0.2em] mb-4" style={{ color: "var(--text-muted)" }}>
+                Personal Interests
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {ABOUT.interests.map((interest) => (
+                  <span
+                    key={interest}
+                    className="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium"
+                    style={{
+                      backgroundColor: "var(--surface)",
+                      border: "1px solid var(--border)",
+                      color: "var(--text-secondary)",
+                    }}
+                  >
+                    {interest}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Education Timeline */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55 }}
+              className="editorial-surface rounded-2xl p-6 sm:p-7"
+            >
+              <div className="flex items-center justify-between pb-4 mb-6" style={{ borderBottom: "1px solid var(--border)" }}>
+                <h3 className="font-display text-lg font-semibold" style={{ color: "var(--text)" }}>
+                  Education
+                </h3>
+                <span className="font-mono-meta text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--text-muted)" }}>
+                  2021 — 2027
+                </span>
+              </div>
+
+              <div className="space-y-5">
+                {ABOUT.education.map((edu, i) => (
+                  <div
+                    key={i}
+                    className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 pb-5 last:pb-0"
+                    style={{ borderBottom: i < ABOUT.education.length - 1 ? "1px solid var(--border)" : "none" }}
+                  >
+                    <div>
+                      <p className="font-medium text-[15px]" style={{ color: "var(--text)" }}>
+                        {edu.degree}
+                      </p>
+                      <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
+                        {edu.institution}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span
+                        className="font-mono-meta text-[11px] px-2.5 py-1 rounded-full"
+                        style={{ backgroundColor: "var(--bg)", color: "var(--text-secondary)" }}
+                      >
+                        {edu.duration}
+                      </span>
+                      <span
+                        className="font-mono-meta text-[11px] px-2.5 py-1 rounded-full font-semibold"
+                        style={{
+                          backgroundColor: "var(--accent-soft)",
+                          color: "var(--accent)",
+                          border: "1px solid var(--accent-border)",
+                        }}
+                      >
+                        {edu.score}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-24 z-[3] bg-gradient-to-t from-[#0B0F19] to-transparent pointer-events-none" />
     </section>
   );
 }
