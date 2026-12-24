@@ -46,7 +46,7 @@ export default function Contact() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-8">
               <p className="font-mono-meta text-[11px] uppercase tracking-[0.22em] mb-4" style={{ color: "var(--accent)" }}>
-                08 / Have Something in Mind?
+                09 / Have Something in Mind?
               </p>
               <h2
                 className="font-display font-bold tracking-[-0.04em] leading-[0.98] text-[clamp(2.4rem,5.5vw,4.7rem)] mb-6"
@@ -170,7 +170,7 @@ export default function Contact() {
         >
           <p>{SITE.location} · © 2026 {SITE.name}</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
-            {["Home", "About", "Experience", "Projects", "Impact"].map((label) => (
+            {["Home", "About", "Experience", "Projects", "Impact", "Travel"].map((label) => (
               <a
                 key={label}
                 href={`#${label.toLowerCase()}`}

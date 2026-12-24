@@ -6,6 +6,7 @@ import Projects from "@/components/Projects";
 import Impact from "@/components/Impact";
 import Achievements from "@/components/Achievements";
 import Skills from "@/components/Skills";
+import TravelAtlas from "@/components/TravelAtlas";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
       <Impact />
       <Achievements />
       <Skills />
+      <TravelAtlas />
       <Contact />
     </main>
   );
