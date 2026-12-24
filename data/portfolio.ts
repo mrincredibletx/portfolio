@@ -82,7 +82,7 @@ export interface AchievementItem {
 export interface SkillGroup {
   area: string;
   description: string;
-  items: string[];
+  items: { name: string; tip?: string }[];
 }
 
 export const SITE = {
@@ -594,7 +594,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: "Routing", value: "Static Case Studies" },
       { label: "Edition", value: "2026" },
     ],
-    githubUrl: "https://github.com/mrincredibletx",
+    githubUrl: "https://github.com/mrincredibletx/portfolio",
     liveUrl: "/",
   },
 ];
@@ -756,42 +756,86 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     area: "Languages",
     description: "Core programming languages for systems, web, and ML.",
-    items: ["Python", "Java", "JavaScript", "TypeScript"],
+    items: [
+      { name: "Python", tip: "Primary language for AI/ML, FastAPI & scripting" },
+      { name: "Java", tip: "DSA & object-oriented coursework" },
+      { name: "JavaScript", tip: "ES6+, async patterns & interactive UI" },
+      { name: "TypeScript", tip: "Typed React & Next.js applications" },
+      { name: "SQL", tip: "Relational queries & schema design" },
+      { name: "C", tip: "Systems programming fundamentals" },
+    ],
   },
   {
     area: "Frontend",
     description: "Interactive interfaces with crisp editorial hierarchy.",
-    items: ["React", "Next.js", "Tailwind CSS"],
+    items: [
+      { name: "React", tip: "Component architecture & Web3 UI" },
+      { name: "Next.js", tip: "App Router & static export portfolios" },
+      { name: "Tailwind CSS", tip: "Design tokens & responsive layouts" },
+    ],
   },
   {
     area: "Backend",
     description: "Modular APIs and typed Python web services.",
-    items: ["FastAPI", "Flask"],
+    items: [
+      { name: "FastAPI", tip: "Modular REST APIs & workflow backends" },
+      { name: "Flask", tip: "Lightweight Python API services" },
+    ],
   },
   {
     area: "AI & ML",
     description: "Data pipelines, predictive modeling, and LLM apps.",
-    items: ["Machine Learning", "Data Science", "Gemini API", "LLMs"],
+    items: [
+      { name: "Machine Learning", tip: "Supervised learning & model evaluation" },
+      { name: "Data Science", tip: "Cleaning, exploration & visualization" },
+      { name: "Gemini API", tip: "AI-assisted advisory & LLM integration" },
+      { name: "LLMs", tip: "Prompt design & applied workflows" },
+      { name: "Scikit-learn", tip: "Used in Diabetes Prediction System" },
+      { name: "Pandas / NumPy", tip: "Feature pipelines & numerical computing" },
+    ],
   },
   {
     area: "Cloud & Tools",
     description: "Developer workflow, cloud platforms, and API testing.",
-    items: ["Google Cloud", "Git", "GitHub", "Postman"],
+    items: [
+      { name: "Google Cloud", tip: "3x Google Cloud Arcade Facilitator" },
+      { name: "AWS", tip: "Cloud Foundations certified — EC2, S3, IAM" },
+      { name: "Git", tip: "Branching, PRs & collaborative repos" },
+      { name: "GitHub", tip: "Actions, Pages & open-source workflows" },
+      { name: "Postman", tip: "API testing & endpoint validation" },
+      { name: "Figma", tip: "UI/UX wireframing & design systems" },
+    ],
   },
   {
     area: "Emerging Tech",
     description: "Modern AI architectures and protocol-driven workflows.",
-    items: ["Agentic AI", "MCP", "Generative AI"],
+    items: [
+      { name: "Agentic AI", tip: "Tool-using multi-step AI workflows" },
+      { name: "MCP", tip: "Model Context Protocol integrations" },
+      { name: "Generative AI", tip: "Applied GenAI prototyping & UX" },
+    ],
+  },
+  {
+    area: "CS Fundamentals",
+    description: "Strong core engineering foundations beyond frameworks.",
+    items: [
+      { name: "DSA", tip: "Active problem-solving on LeetCode & HackerRank" },
+      { name: "OOP", tip: "Design patterns & SOLID principles" },
+      { name: "DBMS", tip: "Normalization, ER models & SQL tuning" },
+      { name: "OS", tip: "Scheduling, concurrency & memory" },
+      { name: "CN", tip: "OSI/TCP-IP & networking basics" },
+    ],
   },
   {
     area: "Leadership",
     description: "Scaling student chapters and multi-city tech events.",
-    items: ["Team Management", "Event Operations", "Partnerships"],
-  },
-  {
-    area: "Communication",
-    description: "Translating technical work across audiences.",
-    items: ["Public Speaking", "Community Building", "Stakeholder Coordination"],
+    items: [
+      { name: "Team Management", tip: "Leading ACM, GDG & hackathon teams" },
+      { name: "Event Operations", tip: "5,000+ registration flagship execution" },
+      { name: "Partnerships", tip: "Sponsor & ecosystem coordination" },
+      { name: "Public Speaking", tip: "Keynotes, workshops & 200+ audiences" },
+      { name: "Community Building", tip: "Growing student developer ecosystems" },
+    ],
   },
 ];
 

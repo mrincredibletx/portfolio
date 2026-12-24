@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import {
   ACEHACK_STATS,
   ECOSYSTEM,
@@ -43,6 +43,13 @@ function AnimatedNumber({ target, suffix = "" }: { target: number; suffix?: stri
 
 export default function Impact() {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: bannerRef,
+    offset: ["start end", "end start"],
+  });
+  const bannerY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const bannerScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.14]);
 
   return (
     <section
@@ -78,12 +85,13 @@ export default function Impact() {
           transition={{ duration: 0.6 }}
           className="editorial-surface rounded-3xl overflow-hidden mb-10"
         >
-          {/* Full-bleed hero photograph */}
-          <div className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden group">
-            <img
+          {/* Full-bleed hero photograph with subtle scroll parallax */}
+          <div ref={bannerRef} className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden group">
+            <motion.img
+              style={{ y: bannerY, scale: bannerScale }}
               src={assetPath("/about-cinematic-bg.jpeg")}
               alt="Rakesh addressing a packed auditorium during a university technology initiative"
-              className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+              className="w-full h-full object-cover object-center will-change-transform"
             />
             <div
               className="absolute inset-0"
@@ -258,10 +266,7 @@ export default function Impact() {
             </div>
           </div>
 
-          <div
-            className="lg:pl-8"
-            style={{ borderTop: "none" }}
-          >
+          <div className="pt-6 border-t border-[var(--border)] lg:pt-0 lg:border-t-0 lg:pl-8 lg:border-l lg:border-[var(--border)]">
             <p className="font-mono-meta text-[10px] uppercase tracking-[0.2em] mb-1" style={{ color: "var(--text-secondary)" }}>
               Platforms &amp; Technologies Worked With
             </p>

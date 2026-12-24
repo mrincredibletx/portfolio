@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { BEYOND_TECH, SKILL_GROUPS } from "@/data/portfolio";
 
 export default function Skills() {
+  const [hoveredTip, setHoveredTip] = useState<{ name: string; tip: string } | null>(null);
+
   return (
     <section
       id="skills"
@@ -17,7 +20,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.55 }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10"
         >
           <div>
             <p className="font-mono-meta text-[11px] uppercase tracking-[0.22em] mb-4" style={{ color: "var(--accent)" }}>
@@ -33,9 +36,35 @@ export default function Skills() {
             </h2>
           </div>
           <p className="text-sm max-w-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            Grouped honestly by discipline — no artificial proficiency percentages.
+            Grouped honestly by discipline — hover any skill for real context. No artificial percentages.
           </p>
         </motion.div>
+
+        {/* Live Context Readout Bar (from original portfolio's honest hover context) */}
+        <div
+          className="mb-6 rounded-xl px-4 py-2.5 flex items-center gap-3 min-h-[40px] transition-colors"
+          style={{
+            backgroundColor: "var(--surface)",
+            border: "1px solid var(--border)",
+          }}
+        >
+          <span
+            className="w-1.5 h-1.5 rounded-full shrink-0"
+            style={{ backgroundColor: hoveredTip ? "var(--accent)" : "var(--text-muted)" }}
+          />
+          {hoveredTip ? (
+            <p className="text-xs sm:text-[13px]" style={{ color: "var(--text-secondary)" }}>
+              <span className="font-mono-meta font-semibold mr-2" style={{ color: "var(--accent)" }}>
+                {hoveredTip.name}
+              </span>
+              {hoveredTip.tip}
+            </p>
+          ) : (
+            <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em]" style={{ color: "var(--text-muted)" }}>
+              Hover or focus a capability below to see where I&apos;ve applied it
+            </p>
+          )}
+        </div>
 
         {/* Clean Editorial Capabilities Grid */}
         <div
@@ -52,7 +81,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: idx * 0.04 }}
-              className="p-6 flex flex-col justify-between gap-5 transition-colors duration-200 hover:bg-black/[0.03]"
+              className="p-6 flex flex-col justify-between gap-5"
               style={{
                 borderRight: "1px solid var(--border)",
                 borderBottom: "1px solid var(--border)",
@@ -74,17 +103,34 @@ export default function Skills() {
 
               <div className="flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="font-mono-meta text-[11px] px-2.5 py-1 rounded-lg"
+                  <button
+                    key={item.name}
+                    type="button"
+                    onMouseEnter={() =>
+                      item.tip ? setHoveredTip({ name: item.name, tip: item.tip }) : undefined
+                    }
+                    onMouseLeave={() => setHoveredTip(null)}
+                    onFocus={() =>
+                      item.tip ? setHoveredTip({ name: item.name, tip: item.tip }) : undefined
+                    }
+                    onBlur={() => setHoveredTip(null)}
+                    className="font-mono-meta text-[11px] px-2.5 py-1 rounded-lg transition-colors duration-200 cursor-default"
                     style={{
-                      backgroundColor: "var(--bg)",
-                      color: "var(--text-secondary)",
-                      border: "1px solid var(--border)",
+                      backgroundColor:
+                        hoveredTip?.name === item.name ? "var(--accent-soft)" : "var(--bg)",
+                      color:
+                        hoveredTip?.name === item.name
+                          ? "var(--accent)"
+                          : "var(--text-secondary)",
+                      border: `1px solid ${
+                        hoveredTip?.name === item.name
+                          ? "var(--accent-border)"
+                          : "var(--border)"
+                      }`,
                     }}
                   >
-                    {item}
-                  </span>
+                    {item.name}
+                  </button>
                 ))}
               </div>
             </motion.div>
